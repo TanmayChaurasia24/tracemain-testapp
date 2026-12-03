@@ -76,6 +76,8 @@ ordersRouter.get('/', async (_req: Request, res: Response) => {
     return;
   }
 
+  await new Promise(r => setTimeout(r, 400));
+
   res.json({
     orders: Array.from(orders.values()),
     count: orders.size,
