@@ -1,4 +1,5 @@
 import express from 'express';
+import { createOrdersRouter } from './routes/orders.js';
 
 /**
  * Create and configure the Express application.
@@ -13,6 +14,15 @@ export function createApp() {
       status: 'ok',
       timestamp: new Date().toISOString(),
     });
+  });
+
+  app.use('/api/orders', createOrdersRouter());
+
+  app.use((err, _req, res, next) => {
+    if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+      return res.status(400).json({ error: 'Invalid JSON request body' });
+    }
+    return next(err);
   });
 
   return app;
